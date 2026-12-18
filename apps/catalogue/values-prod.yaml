@@ -3,5 +3,3 @@ resources:
   requests:
     cpu: 200m
     memory: 256Mi
-service:
-  targetPort: 80 # harmonisé avec service.port
