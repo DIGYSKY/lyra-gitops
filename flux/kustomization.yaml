@@ -6,6 +6,7 @@ metadata:
 spec:
   interval: 5m
   path: ./apps/catalogue
+  targetNamespace: default # ajouté : sans namespace, Flux refuse d appliquer (ArgoCD, lui, a destination.namespace)
   prune: false
   sourceRef:
     kind: GitRepository
