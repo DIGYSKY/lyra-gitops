@@ -9,4 +9,4 @@ patches:
     patch: |-
       - op: replace
         path: /spec/replicas
-        value: 6 # remplace : value: 2 — décision documentée au TP2 (pic de charge)
+        value: 7 # promotion par Pull Request (avant : 6, décision du TP2)
