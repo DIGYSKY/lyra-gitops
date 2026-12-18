@@ -7,7 +7,7 @@ spec:
   interval: 5m
   path: ./apps/catalogue
   targetNamespace: default # ajouté : sans namespace, Flux refuse d appliquer (ArgoCD, lui, a destination.namespace)
-  prune: false
+  prune: true # projet final : Flux efface catalogue quand on retire cette Kustomization (passage sous ArgoCD)
   sourceRef:
     kind: GitRepository
     name: lyra-gitops
