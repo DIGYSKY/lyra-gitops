@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: checkout-envs
+  namespace: argocd
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/DIGYSKY/lyra-gitops.git
+        revision: main
+        directories:
+          - path: apps/checkout/overlays/*
+  template:
+    metadata:
+      name: "checkout-{{path.basename}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/DIGYSKY/lyra-gitops.git
+        targetRevision: main
+        path: "{{path}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "checkout-{{path.basename}}" # remplace : default (les 3 Deployments checkout s y écraseraient)
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true # ajouté : crée checkout-dev, checkout-staging, checkout-prod
