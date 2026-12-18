@@ -1,0 +1,12 @@
+replicaCount: 2
+image:
+  repository: mccutchen/go-httpbin # remplace kennethreitz/httpbin, absent en arm64
+  tag: "2.26.0" # remplace latest : version figée, donc rendu reproductible
+containerPort: 8080 # go-httpbin écoute sur 8080 (kennethreitz/httpbin : 80)
+service:
+  port: 80
+  targetPort: 8080
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi

@@ -1,0 +1,11 @@
+# gardé (l'énoncé le supprime) : sans Service, catalogue n'est plus joignable dans le cluster
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogue
+spec:
+  selector:
+    app: catalogue
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}
