@@ -10,6 +10,3 @@ patches:
       - op: replace
         path: /spec/replicas
         value: 6 # remplace : value: 2 — décision documentée au TP2 (pic de charge)
-images:
-  - name: nginxdemos/hello
-    newTag: v9-ne-existe-pas # faute de frappe introduite volontairement
